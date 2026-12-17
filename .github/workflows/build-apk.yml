@@ -21,7 +21,7 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -o .github/workflows/SchoolBellWidget-cloud-build.zip -d project
+          unzip -o .github/workflows/SchoolBellWidget-cloud-build-fixed.zip -d project
           find project -name settings.gradle -o -name settings.gradle.kts
 
       - name: Setup Gradle
