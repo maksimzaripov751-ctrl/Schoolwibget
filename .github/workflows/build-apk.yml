@@ -21,7 +21,17 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -o .github/workflows/SchoolBellWidget-cloud-build-fixed.zip -d project
+          mkdir -p project
+          ARCHIVE=$(find . -type f -iname 'SchoolBellWidget-cloud-build*.zip' -print -quit)
+
+          if [ -z "$ARCHIVE" ]; then
+            echo "ERROR: ZIP archive not found!"
+            find . -type f
+            exit 1
+          fi
+
+          echo "Found archive: $ARCHIVE"
+          unzip -o "$ARCHIVE" -d project
           find project -name settings.gradle -o -name settings.gradle.kts
 
       - name: Setup Gradle
